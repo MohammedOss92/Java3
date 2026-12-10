@@ -1,0 +1,15 @@
+عكس الترتيب
+thenComparing() معيار ثانٍ
+thenComparingInt() معيار ثانٍ int
+thenComparingDouble() معيار ثانٍ double
+thenComparingLong() معيار ثانٍ long
+nullsFirst() وضع null أولًا
+nullsLast() وضع null أخيرًا
+أهم 7 Methods أنصحك بالتركيز عليها:
+comparing()
+comparingInt()
+reversed()
+thenComparing()
+naturalOrder()
+reverseOrder()
+nullsLast()
