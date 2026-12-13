@@ -1,0 +1,163 @@
+هذا ملخص قابل للنسخ والاحتفاظ به، يجمع أهم ما تعلمناه في `Comparator` و`Comparable` في Java.
+
+### 1\. Comparator
+
+تُستخدم لتحديد طريقة ترتيب العناصر من خارج الكلاس، ويمكن إنشاء أكثر من طريقة للترتيب.
+
+```java
+
+// الترتيب الطبيعي تصاعديًا
+Comparator.naturalOrder();
+
+// الترتيب العكسي تنازليًا
+Comparator.reverseOrder();
+
+// الترتيب حسب خاصية
+Comparator.comparing(s -> s.name);
+
+// حسب int
+Comparator.comparingInt(s -> s.grade);
+
+// حسب double
+Comparator.comparingDouble(p -> p.price);
+
+// حسب long
+Comparator.comparingLong(e -> e.id);
+
+// عكس الترتيب
+.reversed();
+
+// إضافة معيار ثانٍ
+.thenComparing(s -> s.name);
+
+// معيار ثانٍ int
+.thenComparingInt(s -> s.grade);
+
+// معيار ثانٍ double
+.thenComparingDouble(p -> p.price);
+
+// معيار ثانٍ long
+.thenComparingLong(e -> e.id);
+
+// وضع null في البداية
+Comparator.nullsFirst(Comparator.naturalOrder());
+
+// وضع null في النهاية
+Comparator.nullsLast(Comparator.naturalOrder());
+```
+
+### 2\. Comparable
+
+تُستخدم لتحديد الترتيب الطبيعي داخل الكلاس نفسه.
+
+```java
+
+// تطبيق Comparable
+class Student implements Comparable<Student> {
+
+    String name;
+    int grade;
+
+    Student(String name, int grade) {
+        this.name = name;
+        this.grade = grade;
+    }
+
+    // ترتيب تصاعدي حسب العلامة
+    @Override
+    public int compareTo(Student other) {
+        return Integer.compare(this.grade, other.grade);
+    }
+}
+```
+
+الترتيب التنازلي:
+
+```java
+return Integer.compare(other.grade, this.grade);
+```
+
+ترتيب معيارين:
+
+```java
+@Override
+public int compareTo(Student other) {
+
+    int result = Integer.compare(other.grade, this.grade);
+
+    if (result == 0) {
+        return this.name.compareTo(other.name);
+    }
+
+    return result;
+}
+```
+
+### 3\. أهم Methods للمقارنة
+
+| Method             | الوظيفة                       |
+| ------------------ | ----------------------------- |
+| compareTo()        | مقارنة عنصرين داخل Comparable |
+| compare()          | مقارنة عنصرين داخل Comparator |
+| Integer.compare()  | مقارنة int                    |
+| Double.compare()   | مقارنة double                 |
+| Long.compare()     | مقارنة long                   |
+| String.compareTo() | مقارنة النصوص                 |
+| reversed()         | عكس الترتيب                   |
+| thenComparing()    | معيار ثانٍ                    |
+
+### 4\. أين نستخدمهما؟
+
+| Collection    | Comparator   | Comparable             |
+| ------------- | ------------ | ---------------------- |
+| ArrayList     | نعم          | نعم، عند ترتيب العناصر |
+| LinkedList    | نعم          | نعم، عند ترتيب العناصر |
+| PriorityQueue | نعم          | نعم                    |
+| TreeSet       | نعم          | نعم                    |
+| TreeMap       | نعم للمفاتيح | نعم للمفاتيح           |
+| HashSet       | لا مباشرة    | لا يرتب                |
+| HashMap       | لا مباشرة    | لا يرتب                |
+
+### 5\. الفرق الأساسي
+
+| المقارنة        | Comparable            | Comparator     |
+| --------------- | --------------------- | -------------- |
+| مكان الاستخدام  | داخل الكلاس           | خارج الكلاس    |
+| Method          | compareTo()           | compare()      |
+| عدد طرق الترتيب | ترتيب طبيعي واحد      | ترتيبات متعددة |
+| الاستخدام       | implements Comparable | Comparator     |
+
+### 6\. Time Complexity
+
+| العملية                      | Time Complexity |
+| ---------------------------- | --------------- |
+| مقارنة عنصرين compare()      | O(1) غالبًا     |
+| مقارنة عنصرين compareTo()    | O(1) غالبًا     |
+| ترتيب ArrayList              | O(n log n)      |
+| بناء TreeSet بإضافة n عناصر  | O(n log n)      |
+| إضافة عنصر إلى TreeSet       | O(log n)        |
+| إضافة عنصر إلى TreeMap       | O(log n)        |
+| إضافة عنصر إلى PriorityQueue | O(log n)        |
+| إخراج أعلى أولوية poll()     | O(log n)        |
+
+ملاحظة: تعقيد المقارنة يعتمد على نوع البيانات؛ مقارنة النصوص مثلًا قد تستغرق O(k)، حيث k طول الجزء الذي تتم مقارنته.
+
+### ماذا أنجزنا؟
+
+Comparator
+
+مكتمل
+
+Comparable
+
+مكتمل
+
+استخدامهما مع TreeSet وTreeMap
+
+مكتمل
+
+المراجعة العملية
+
+مكتملة
+
+الخطوة القادمة: مراجعة شاملة لـ Java Collections، ثم ننتقل إلى التطبيقات العملية التي تجمع هياكل البيانات وتساعدك على اختيار البنية المناسبة لكل مشكلة.
