@@ -1,0 +1,105 @@
+
+/* =====================================
+   1. Queue باستخدام LinkedList
+   =====================================
+
+   FIFO = First In, First Out
+
+   offer(e)
+   إضافة عنصر
+   النجاح: true
+   الفشل: false
+
+   add(e)
+   إضافة عنصر
+   النجاح: true
+   الفشل: Exception
+
+   poll()
+   حذف وإرجاع أول عنصر
+   فارغة: null
+
+   remove()
+   حذف وإرجاع أول عنصر
+   فارغة: Exception
+
+   peek()
+   عرض أول عنصر دون حذف
+   فارغة: null
+
+   element()
+   عرض أول عنصر دون حذف
+   فارغة: Exception
+
+   contains(e)  البحث عن عنصر       true / false
+   size()       عدد العناصر         int
+   isEmpty()    التحقق من الفراغ     true / false
+   clear()      حذف جميع العناصر    void
+
+   Time Complexity:
+   offer()       O(1)
+   add()         O(1)
+   poll()        O(1)
+   remove()      O(1)
+   peek()        O(1)
+   element()     O(1)
+   contains()    O(n)
+   size()        O(1)
+   isEmpty()     O(1)
+   clear()       O(n)
+
+   Space: O(n)
+
+
+   =====================================
+   2. PriorityQueue
+   =====================================
+
+   Priority = حسب الأولوية
+   الافتراضية: الأصغر أولاً (Min Heap).
+
+   offer(e)
+   إضافة عنصر
+   النجاح: true
+   الفشل: false
+
+   add(e)
+   إضافة عنصر
+   النجاح: true
+   الفشل: Exception
+
+   poll()
+   حذف وإرجاع العنصر الأعلى أولوية
+   فارغة: null
+
+   remove()
+   حذف وإرجاع العنصر الأعلى أولوية
+   فارغة: Exception
+
+   peek()
+   عرض العنصر الأعلى أولوية دون حذف
+   فارغة: null
+
+   element()
+   عرض العنصر الأعلى أولوية دون حذف
+   فارغة: Exception
+
+   contains(e)  البحث عن عنصر       true / false
+   size()       عدد العناصر         int
+   isEmpty()    التحقق من الفراغ     true / false
+   clear()      حذف جميع العناصر    void
+
+   Time Complexity:
+   offer()       O(log n)
+   add()         O(log n)
+   poll()        O(log n)
+   remove()      O(log n)
+   peek()        O(1)
+   element()     O(1)
+   contains()    O(n)
+   size()        O(1)
+   isEmpty()     O(1)
+   clear()       O(n)
+
+   Space: O(n)
+*/
