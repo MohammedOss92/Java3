@@ -1,0 +1,25 @@
+
+LinkedHashMap - Big O
+
+put()                  O(1) Average
+get()                  O(1) Average
+remove()               O(1) Average
+
+containsKey()          O(1) Average
+containsValue()        O(n)
+
+putIfAbsent()          O(1) Average
+getOrDefault()         O(1) Average
+replace()              O(1) Average
+
+keySet()               O(1)
+values()               O(1)
+entrySet()             O(1)
+
+size()                 O(1)
+isEmpty()              O(1)
+
+clear()                O(n)
+Iteration              O(n)
+
+Space Complexity       O(n)
