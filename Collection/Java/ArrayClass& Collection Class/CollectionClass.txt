@@ -1,0 +1,48 @@
+
+COLLECTIONS CLASS - BIG O
+=========================
+
+Method                  Time Complexity    Space Complexity
+-----------------------------------------------------------
+sort()                  O(n log n)         O(n)
+reverse()               O(n)               O(1)
+shuffle()               O(n)               O(1)
+binarySearch()          O(log n)            O(1)
+min()                   O(n)               O(1)
+max()                   O(n)               O(1)
+frequency()             O(n)               O(1)
+swap()                  O(1)               O(1)
+rotate()                O(n)               O(1)
+fill()                  O(n)               O(1)
+copy()                  O(n)               O(1)
+disjoint()              O(n * m)           O(1)
+replaceAll()            O(n)               O(1)
+unmodifiableList()      O(1)               O(1)
+
+-----------------------------------------------------------
+
+n = عدد عناصر القائمة الأولى
+m = عدد عناصر القائمة الثانية
+
+ملاحظات مهمة:
+
+1) binarySearch()
+   ArrayList: O(log n)
+   LinkedList: O(n)
+
+2) swap()
+   ArrayList: O(1)
+   LinkedList: O(n)
+
+3) disjoint()
+   مع قائمتين ArrayList:
+   قد تكون O(n * m).
+
+   إذا استخدمت Set فقد تكون أسرع بكثير.
+
+4) sort()
+   O(n log n) في أسوأ الحالات.
+
+5) Space Complexity
+   تعني الذاكرة الإضافية المستخدمة
+   أثناء تنفيذ العملية.

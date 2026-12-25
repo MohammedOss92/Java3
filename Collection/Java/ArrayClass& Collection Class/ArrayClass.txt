@@ -1,0 +1,51 @@
+
+ARRAYS CLASS - BIG O
+==============================
+
+Method                  Time             Space
+-----------------------------------------------
+sort()                  O(n log n)*      O(log n)*
+binarySearch()          O(log n)         O(1)
+toString()              O(n)             O(n)
+equals()                O(n)             O(1)
+fill()                  O(n)             O(1)
+copyOf()                O(n)             O(n)
+copyOfRange()           O(k)             O(k)
+asList()                O(1)             O(1)
+deepToString()          O(n)             O(n)
+deepEquals()            O(n)             O(1)
+stream().sum()          O(n)             O(1)
+stream().count()        O(n)             O(1)
+stream().average()      O(n)             O(1)
+stream().filter()       O(n)             O(k)
+
+-----------------------------------------------
+
+n = عدد عناصر المصفوفة.
+k = عدد العناصر المنسوخة أو الناتجة.
+
+ملاحظات:
+
+1) sort()
+   * التعقيد المعتاد O(n log n).
+   * يعتمد التفصيل على نوع المصفوفة وطريقة الترتيب.
+
+2) copyOf()
+   ينشئ مصفوفة جديدة؛ لذلك يحتاج O(n) ذاكرة
+   إذا كان حجم المصفوفة الجديدة n.
+
+3) copyOfRange()
+   يعتمد على عدد العناصر المنسوخة k.
+
+4) asList()
+   تنشئ List ذات حجم ثابت مرتبطة بالمصفوفة،
+   ولا تنسخ جميع العناصر.
+
+5) stream()
+   إنشاء Stream وحده لا يعني المرور على العناصر.
+   العمليات مثل sum وcount وaverage تمر على العناصر
+   ولذلك تحتاج O(n).
+
+6) filter()
+   عند جمع النتائج باستخدام toArray،
+   قد تحتاج ذاكرة O(k) للعناصر الناتجة.
