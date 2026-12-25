@@ -1,0 +1,731 @@
+
+====================================================
+       JAVA COLLECTIONS FRAMEWORK
+        ADVANCED INTERVIEW QUESTIONS
+             QUESTIONS 81 - 150
+====================================================
+
+====================================================
+SECTION 9: HASHING INTERNALS
+آلية عمل HashMap و HashSet
+====================================================
+
+81) ما وظيفة hashCode() في Java؟
+
+A) حذف العنصر
+B) إنتاج قيمة Hash تساعد في تحديد مكان العنصر
+C) ترتيب العناصر
+D) مقارنة النصوص فقط
+
+
+82) ما وظيفة equals()؟
+
+A) مقارنة محتوى كائنين لتحديد تساويهما
+B) حساب حجم Collection
+C) ترتيب العناصر
+D) إنشاء نسخة من الكائن
+
+
+83) إذا كان كائنان متساويين حسب equals()،
+ماذا يجب أن يحدث لقيمة hashCode()؟
+
+A) يجب أن تكون مختلفة
+B) يجب أن تكون متساوية
+C) لا توجد أي علاقة
+D) يجب أن تكون null
+
+
+84) هل يمكن لكائنين مختلفين أن يمتلكا
+نفس hashCode()؟
+
+A) لا، مستحيل
+B) نعم، وهذا يسمى Hash Collision
+C) فقط في ArrayList
+D) فقط في TreeMap
+
+
+85) ماذا يحدث عند حدوث Hash Collision في HashMap؟
+
+A) يحذف المفتاحان
+B) تستخدم HashMap آليات للتعامل مع التصادم
+C) يتوقف البرنامج دائماً
+D) تتحول إلى ArrayList
+
+
+86) ما العلاقة بين HashSet وHashMap في Java؟
+
+A) HashSet تستخدم HashMap داخلياً لتخزين العناصر
+B) HashMap تستخدم HashSet دائماً
+C) لا توجد علاقة
+D) HashSet ترث من HashMap
+
+
+87) ماذا يحدث إذا أضفت كائناً إلى HashSet
+ثم غيرت خاصية تؤثر في hashCode()؟
+
+A) لا يمكن أن يتغير أي شيء
+B) قد يصبح العثور عليه أو حذفه صعباً
+C) يتحول إلى TreeSet
+D) يحذف تلقائياً
+
+
+88) ما القاعدة الصحيحة عند إعادة تعريف equals()؟
+
+A) يجب إعادة تعريف hashCode() بشكل متوافق معها
+B) يجب حذف toString()
+C) يجب إعادة تعريف clone() دائماً
+D) لا توجد قواعد
+
+
+89) ما الذي يحدث إذا لم نعد تعريف equals()
+وhashCode() في Class عادية؟
+
+A) تستخدم Java افتراضيات Object
+B) يحدث Compile Error
+C) تصبح جميع الكائنات متساوية
+D) تتحول الكائنات إلى String
+
+
+90) ما الهدف من تحسين hashCode()؟
+
+A) زيادة فرص توزيع العناصر بشكل جيد
+B) ترتيب المفاتيح تصاعدياً
+C) منع استخدام equals()
+D) زيادة عدد العناصر المكررة
+
+
+====================================================
+SECTION 10: COLLECTIONS ADVANCED BEHAVIOR
+سلوك Collections المتقدم
+====================================================
+
+91) ما معنى Fail-Fast Iterator؟
+
+A) يتوقف البرنامج عند كل عملية قراءة
+B) قد يرمي ConcurrentModificationException
+   عند تعديل Collection خارج Iterator أثناء المرور
+C) يمنع قراءة العناصر
+D) يحذف جميع العناصر تلقائياً
+
+
+92) أي طريقة آمنة لحذف عناصر أثناء المرور
+باستخدام Iterator؟
+
+A) numbers.remove() داخل كل دورة
+B) iterator.remove() بعد next()
+C) clear() داخل الحلقة
+D) تعديل حجم القائمة مباشرة
+
+
+93) ما معنى ConcurrentModificationException؟
+
+A) خطأ يدل غالباً على تعديل Collection
+   بطريقة غير مسموحة أثناء Iteration
+B) خطأ في الاتصال بالإنترنت
+C) خطأ في حساب Big O
+D) خطأ في تعريف Class فقط
+
+
+94) هل Fail-Fast ضمان كامل لاكتشاف كل تعديل؟
+
+A) نعم دائماً
+B) لا، هو سلوك best-effort
+C) لا يعمل إلا مع ArrayList
+D) يعمل فقط مع HashMap
+
+
+95) ما المقصود بـ Unmodifiable Collection؟
+
+A) مجموعة لا يمكن تعديلها عبر المرجع غير القابل للتعديل
+B) مجموعة لا يمكن قراءتها
+C) مجموعة لا تسمح بالتكرار فقط
+D) مجموعة ترتب نفسها
+
+
+96) هل Collections.unmodifiableList() تنشئ
+نسخة مستقلة من القائمة الأصلية؟
+
+A) نعم دائماً
+B) لا، تنشئ Unmodifiable View
+C) تنشئ HashSet
+D) تحذف القائمة الأصلية
+
+
+97) ما الفرق بين synchronizedCollection و
+unmodifiableCollection؟
+
+A) كلاهما يمنع التعديل
+B) الأولى توفر مزامنة، والثانية تمنع التعديل عبرها
+C) الأولى ترتب العناصر
+D) الثانية تسمح بالتكرار فقط
+
+
+98) ما وظيفة Collections.synchronizedList()؟
+
+A) إنشاء قائمة متزامنة الوصول عبر آلية المزامنة
+B) ترتيب القائمة
+C) حذف العناصر المكررة
+D) تحويل القائمة إلى Map
+
+
+99) ما وظيفة Arrays.asList()؟
+
+A) إنشاء ArrayList قابلة لتغيير الحجم دائماً
+B) إنشاء List ثابتة الحجم مرتبطة بالمصفوفة عند تمريرها
+C) إنشاء HashSet
+D) إنشاء TreeMap
+
+
+100) ماذا يحدث عند تنفيذ add() على List
+ناتجة عن Arrays.asList()؟
+
+A) تنجح دائماً
+B) يحدث UnsupportedOperationException
+C) ترجع null
+D) تحذف أول عنصر
+
+
+====================================================
+SECTION 11: MAP ADVANCED
+تفاصيل متقدمة في Map
+====================================================
+
+101) ما الفرق بين HashMap وHashtable؟
+
+A) Hashtable تسمح بمفتاح null
+B) HashMap غير متزامنة افتراضياً،
+    وHashtable متزامنة ولا تسمح بـ null
+C) لا يوجد فرق
+D) HashMap ترتب المفاتيح دائماً
+
+
+102) ما الفرق بين HashMap وConcurrentHashMap؟
+
+A) ConcurrentHashMap مصممة للتعامل
+   مع الوصول المتزامن بكفاءة
+B) HashMap ترتب المفاتيح
+C) ConcurrentHashMap تسمح بمفاتيح null
+D) لا يوجد فرق
+
+
+103) هل ConcurrentHashMap تسمح بمفتاح null
+أو قيمة null؟
+
+A) نعم، كلاهما
+B) لا، لا تسمح بأي منهما
+C) تسمح بمفتاح null فقط
+D) تسمح بقيمة null فقط
+
+
+104) ما وظيفة computeIfAbsent()؟
+
+A) تحذف المفتاح إذا كان موجوداً
+B) تحسب قيمة وتضيفها إذا لم تكن موجودة
+   أو كانت قيمتها null
+C) ترتب Map
+D) تنسخ Map
+
+
+105) ما وظيفة merge() في Map؟
+
+A) دمج قيمة جديدة مع القيمة الموجودة
+   باستخدام دالة الدمج
+B) حذف جميع المفاتيح
+C) ترتيب القيم
+D) تحويل Map إلى Set
+
+
+106) ما الفرق بين replace() وput()؟
+
+A) لا يوجد فرق في كل الحالات
+B) put تضيف أو تستبدل، وreplace تستبدل
+   فقط إذا كان المفتاح موجوداً
+C) replace تضيف دائماً
+D) put لا تستبدل القيم
+
+
+107) ما وظيفة forEach() في Map؟
+
+A) المرور على كل Key-Value
+B) حذف كل العناصر
+C) ترتيب المفاتيح
+D) إرجاع أول Key فقط
+
+
+108) هل keySet() وvalues() وentrySet()
+تنسخ جميع البيانات إلى Collections جديدة؟
+
+A) نعم دائماً
+B) لا، هي Views مرتبطة بالخريطة
+C) تنشئ TreeMap
+D) تحذف الخريطة الأصلية
+
+
+109) ماذا يحدث عند تعديل Map من خلال
+Entry.setValue() أثناء المرور على entrySet()؟
+
+A) يمكن تعديل قيمة Entry
+B) يحدث Exception دائماً
+C) تحذف Map
+D) لا يمكن تعديل القيمة أبداً
+
+
+110) ما وظيفة accessOrder في LinkedHashMap؟
+
+A) التحكم في ترتيب الوصول بدلاً من ترتيب الإدخال
+B) ترتيب المفاتيح تصاعدياً
+C) منع التكرار
+D) منع حذف العناصر
+
+
+====================================================
+SECTION 12: SORTING AND NAVIGATION
+الترتيب والتنقل
+====================================================
+
+111) ما الفرق بين Collections.sort() وArrays.sort()؟
+
+A) الأولى للقوائم، والثانية للمصفوفات
+B) الأولى للمصفوفات فقط
+C) الثانية للقوائم فقط
+D) لا توجد أي علاقة بالترتيب
+
+
+112) ما الشرط الأساسي لاستخدام
+Collections.binarySearch() بشكل صحيح؟
+
+A) القائمة يجب أن تكون مرتبة بنفس ترتيب البحث
+B) القائمة يجب أن تكون فارغة
+C) القائمة يجب أن تكون HashSet
+D) القائمة يجب أن تحتوي على عنصر واحد
+
+
+113) ماذا ترجع binarySearch() إذا لم تجد العنصر؟
+
+A) دائماً 0
+B) قيمة سالبة تشير إلى موضع الإدراج
+C) null
+D) Exception دائماً
+
+
+114) ما الفرق بين lowerKey() وfloorKey()
+في TreeMap؟
+
+A) كلاهما يعيد المفتاح نفسه دائماً
+B) lowerKey أقل تماماً، وfloorKey أقل أو يساوي
+C) lowerKey أكبر، وfloorKey أصغر تماماً
+D) كلاهما يحذف المفتاح
+
+
+115) ما الفرق بين higherKey() وceilingKey()؟
+
+A) higherKey أكبر تماماً، وceilingKey أكبر أو يساوي
+B) كلاهما يعيد أصغر مفتاح دائماً
+C) higherKey يحذف العنصر
+D) لا يوجد فرق
+
+
+116) ما وظيفة descendingMap()؟
+
+A) إرجاع View بترتيب تنازلي للمفاتيح
+B) حذف أكبر مفتاح
+C) ترتيب القيم فقط
+D) نسخ Map إلى HashMap
+
+
+117) ماذا تفعل pollFirstEntry() في TreeMap؟
+
+A) تعرض أول Entry فقط
+B) تحذف وترجع أول Entry
+C) تحذف آخر Entry
+D) تضيف Entry جديدة
+
+
+118) ماذا تفعل subMap(10, 30) افتراضياً
+في TreeMap؟
+
+A) من 10 إلى 30 مع شمول الطرفين
+B) من 10 شامل إلى 30 غير شامل
+C) من 10 غير شامل إلى 30 شامل
+D) جميع المفاتيح دون استثناء
+
+
+====================================================
+SECTION 13: BIG O AND SPACE COMPLEXITY
+تحليل التعقيد
+====================================================
+
+119) ماذا تعني Amortized O(1)؟
+
+A) كل عملية تستغرق دائماً O(1)
+B) متوسط التكلفة على سلسلة عمليات يساوي O(1)
+C) العملية تستغرق O(n²)
+D) لا توجد تكلفة للإضافة
+
+
+120) لماذا قد تكون ArrayList.add() أحياناً O(n)؟
+
+A) عند الحاجة لتوسيع المصفوفة ونسخ العناصر
+B) عند الوصول باستخدام Index
+C) عند استخدام get()
+D) لأنها تمنع التكرار
+
+
+121) ما المقصود بـ Space Complexity؟
+
+A) الوقت اللازم لتنفيذ البرنامج
+B) مقدار الذاكرة المستخدمة حسب حجم المدخلات
+C) عدد Methods في Class
+D) سرعة المعالج
+
+
+122) ما Space Complexity لـ HashMap
+تحتوي على n عناصر؟
+
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(n²)
+
+
+123) إذا كان لدينا حلقتان متداخلتان،
+وكل واحدة تمر على n عناصر، فما التعقيد غالباً؟
+
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(n²)
+
+
+124) إذا نفذنا عملية O(log n) داخل حلقة
+تمر على n عناصر، فما التعقيد؟
+
+A) O(n)
+B) O(n log n)
+C) O(n²)
+D) O(log n)
+
+
+125) ما Time Complexity للمرور على جميع
+عناصر ArrayList مرة واحدة؟
+
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(n²)
+
+
+126) ما Time Complexity للبحث عن قيمة
+داخل TreeSet؟
+
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(n²)
+
+
+127) أي عملية غالباً تكون O(n) في HashMap؟
+
+A) get(key)
+B) put(key, value) في المتوسط
+C) containsValue(value)
+D) containsKey(key) في المتوسط
+
+
+128) ما أسوأ Time Complexity تقليدي
+لبعض عمليات HashMap عند التصادمات الكثيرة
+في الحالات العامة؟
+
+A) O(1) دائماً
+B) O(log n) دائماً
+C) قد تصل إلى O(n)
+D) O(n²) دائماً
+
+
+====================================================
+SECTION 14: CODE OUTPUT AND DEBUGGING
+تحليل الكود واكتشاف الأخطاء
+====================================================
+
+129) ما ناتج الكود؟
+
+List<Integer> nums = new ArrayList<>();
+
+nums.add(10);
+nums.add(20);
+nums.add(30);
+
+nums.remove(1);
+
+System.out.println(nums);
+
+A) [10, 20, 30]
+B) [10, 30]
+C) [20, 30]
+D) [10, 20]
+
+
+130) ما ناتج الكود؟
+
+List<Integer> nums = new ArrayList<>(
+    Arrays.asList(10, 20, 30)
+);
+
+nums.set(1, 50);
+
+System.out.println(nums);
+
+A) [10, 20, 30]
+B) [10, 50, 30]
+C) [50, 20, 30]
+D) Exception
+
+
+131) ما ناتج الكود؟
+
+Set<Integer> nums = new LinkedHashSet<>();
+
+nums.add(30);
+nums.add(10);
+nums.add(30);
+nums.add(20);
+
+System.out.println(nums);
+
+A) [10, 20, 30]
+B) [30, 10, 20]
+C) [30, 10, 30, 20]
+D) ترتيب عشوائي مضمون
+
+
+132) ما ناتج الكود؟
+
+Map<Integer, String> students = new HashMap<>();
+
+students.put(1, "Omar");
+students.put(2, "Ali");
+students.put(1, "Khaled");
+
+System.out.println(students.get(1));
+
+A) Omar
+B) Ali
+C) Khaled
+D) null
+
+
+133) ما ناتج الكود؟
+
+Queue<Integer> nums = new LinkedList<>();
+
+nums.offer(10);
+nums.offer(20);
+nums.offer(30);
+
+System.out.println(nums.poll());
+System.out.println(nums.peek());
+
+A) 10 ثم 20
+B) 10 ثم 10
+C) 20 ثم 30
+D) 30 ثم 20
+
+
+134) ما ناتج الكود؟
+
+PriorityQueue<Integer> nums = new PriorityQueue<>();
+
+nums.add(40);
+nums.add(10);
+nums.add(30);
+
+System.out.println(nums.poll());
+
+A) 40
+B) 10
+C) 30
+D) عشوائي
+
+
+135) ما الخطأ المحتمل هنا؟
+
+List<Integer> nums = new ArrayList<>(
+    Arrays.asList(10, 20, 30)
+);
+
+for (Integer n : nums) {
+    if (n == 20) {
+        nums.remove(n);
+    }
+}
+
+A) لا يوجد أي احتمال للخطأ
+B) قد يحدث ConcurrentModificationException
+C) يتحول ArrayList إلى LinkedList
+D) يتم حذف القائمة كلها
+
+
+136) ما ناتج الكود؟
+
+TreeSet<Integer> nums = new TreeSet<>();
+
+nums.add(30);
+nums.add(10);
+nums.add(20);
+
+System.out.println(nums.first());
+
+A) 30
+B) 10
+C) 20
+D) null
+
+
+137) ما ناتج الكود؟
+
+Map<Integer, String> students = new HashMap<>();
+
+students.put(1, "Omar");
+
+System.out.println(
+    students.getOrDefault(2, "Unknown")
+);
+
+A) Omar
+B) null
+C) Unknown
+D) Exception
+
+
+138) ما ناتج الكود؟
+
+Deque<Integer> nums = new ArrayDeque<>();
+
+nums.push(10);
+nums.push(20);
+nums.push(30);
+
+System.out.println(nums.pop());
+
+A) 10
+B) 20
+C) 30
+D) null
+
+
+====================================================
+SECTION 15: INTERVIEW SCENARIOS
+سيناريوهات المقابلات واختيار البنية
+====================================================
+
+139) تريد تخزين أسماء مستخدمين دون تكرار
+مع الاحتفاظ بترتيب تسجيلهم.
+ما الاختيار الأنسب؟
+
+A) HashSet
+B) LinkedHashSet
+C) TreeSet
+D) PriorityQueue
+
+
+140) تريد تخزين درجات الطلاب حسب رقم الطالب،
+وتحتاج الوصول السريع باستخدام رقم الطالب.
+
+A) ArrayList
+B) HashMap
+C) TreeSet
+D) Stack
+
+
+141) تريد ترتيب الطلاب حسب الدرجة تنازلياً،
+وعند التعادل حسب الاسم تصاعدياً.
+
+A) HashSet
+B) Comparator مع thenComparing()
+C) HashMap دون Comparator
+D) Queue
+
+
+142) تريد تنفيذ المهام حسب وقت الوصول،
+الأولى تنفذ أولاً.
+
+A) Stack
+B) Queue
+C) TreeSet
+D) HashMap
+
+
+143) تريد تنفيذ المهمة ذات الأولوية الأعلى أولاً.
+
+A) ArrayList
+B) LinkedList
+C) PriorityQueue
+D) HashSet
+
+
+144) تريد الوصول إلى آخر عنصر وأول عنصر
+وحذفهما بكفاءة.
+
+A) ArrayDeque
+B) TreeMap
+C) HashMap
+D) HashSet
+
+
+145) تريد البحث عن Key بسرعة متوسطة O(1)،
+ولا تحتاج إلى ترتيب المفاتيح.
+
+A) TreeMap
+B) HashMap
+C) ArrayList
+D) TreeSet
+
+
+146) تريد مفاتيح مرتبة تصاعدياً مع قيم مرتبطة بها.
+
+A) HashMap
+B) LinkedHashMap
+C) TreeMap
+D) HashSet
+
+
+147) تريد منع التكرار مع ترتيب العناصر تصاعدياً،
+وتحتاج عمليات البحث والإضافة O(log n).
+
+A) HashSet
+B) LinkedHashSet
+C) TreeSet
+D) ArrayList
+
+
+148) لديك قائمة كبيرة، وتحتاج قراءة العناصر
+باستخدام Index بشكل متكرر، مع إضافات قليلة.
+
+A) LinkedList
+B) ArrayList
+C) HashSet
+D) PriorityQueue
+
+
+149) تريد المرور على Map مع المفتاح والقيمة
+في كل دورة.
+
+A) keySet() فقط
+B) values() فقط
+C) entrySet()
+D) size()
+
+
+150) في مقابلة سألك المبرمج:
+كيف تختار Collection مناسبة للمشكلة؟
+
+A) أختار دائماً ArrayList
+B) أختار دائماً HashMap
+C) أحدد الحاجة إلى الترتيب والتكرار
+   والوصول والإضافة والحذف والأداء
+D) أختار أطول اسم Class
+
+
+====================================================
+                END OF 150 QUESTIONS
+====================================================

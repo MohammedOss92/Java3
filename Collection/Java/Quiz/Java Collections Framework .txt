@@ -1,0 +1,865 @@
+
+==================================================
+       JAVA COLLECTIONS FRAMEWORK
+              ملخص شامل
+==================================================
+
+1) ما هو Collections Framework؟
+--------------------------------------------------
+
+إطار عمل في Java يوفر أدوات جاهزة للتعامل مع
+مجموعات البيانات.
+
+يتكون من:
+
+1. Interfaces
+   تحدد القواعد والعمليات التي توفرها البنية.
+
+2. Classes
+   تطبيقات فعلية لهذه الواجهات.
+
+3. Algorithms
+   عمليات جاهزة مثل الترتيب والبحث والعكس.
+
+
+2) الفرق بين Interface و Class
+--------------------------------------------------
+
+Interface:
+تحدد العمليات التي يجب أن توفرها البنية.
+
+Class:
+تقدم التطبيق الفعلي لهذه العمليات.
+
+مثال:
+
+List<Integer> numbers = new ArrayList<>();
+
+List      = Interface
+ArrayList = Class
+numbers   = Reference
+
+
+3) شجرة Collections Framework
+--------------------------------------------------
+
+Iterable
+   |
+Collection
+   |
+   |--- List
+   |      |--- ArrayList
+   |      |--- LinkedList
+   |
+   |--- Set
+   |      |--- HashSet
+   |      |--- LinkedHashSet
+   |      |--- TreeSet
+   |
+   |--- Queue
+          |--- PriorityQueue
+          |--- Deque
+                 |--- ArrayDeque
+                 |--- LinkedList
+
+
+Map مستقلة عن Collection
+   |
+   |--- HashMap
+   |--- LinkedHashMap
+   |--- TreeMap
+
+
+ملاحظات:
+
+- Deque ترث من Queue.
+- LinkedList تطبق List وDeque.
+- Map جزء من Framework لكنها لا ترث من Collection.
+- Iterable تسمح بالمرور على العناصر.
+
+
+==================================================
+4) LIST
+==================================================
+
+الفكرة:
+تخزين مجموعة عناصر مع الحفاظ على ترتيبها.
+
+الخصائص:
+- تسمح بالتكرار.
+- تحافظ على ترتيب الإدخال.
+- تسمح بالوصول باستخدام Index.
+- تسمح بالإضافة والحذف والتعديل.
+
+مثال:
+
+List<Integer> numbers = new ArrayList<>();
+
+numbers.add(10);
+numbers.add(20);
+numbers.add(10);
+
+الناتج:
+[10, 20, 10]
+
+
+أنواع List:
+
+A) ArrayList
+------------------------------
+
+تستخدم مصفوفة قابلة للتوسع.
+
+مميزاتها:
+- الوصول باستخدام Index سريع.
+- الإضافة في النهاية سريعة غالباً.
+- البحث عن عنصر يحتاج المرور على العناصر.
+
+Big O:
+get(index)          O(1)
+set(index)          O(1)
+add(end)            O(1) Average
+add(index)          O(n)
+remove(index)       O(n)
+contains()          O(n)
+indexOf()           O(n)
+size()              O(1)
+
+Space: O(n)
+
+
+B) LinkedList
+------------------------------
+
+تستخدم Nodes مرتبطة ببعضها.
+
+كل Node تحتوي على:
+- Data
+- Reference للعقدة التالية
+- Reference للعقدة السابقة
+
+مميزاتها:
+- الإضافة والحذف من الطرفين سريعة.
+- الوصول إلى عنصر باستخدام Index أبطأ.
+- تطبق List وDeque.
+
+Big O:
+get(index)          O(n)
+set(index)          O(n)
+addFirst()          O(1)
+addLast()           O(1)
+removeFirst()       O(1)
+removeLast()        O(1)
+contains()          O(n)
+size()              O(1)
+
+Space: O(n)
+
+
+==================================================
+5) SET
+==================================================
+
+الفكرة:
+تخزين عناصر فريدة دون تكرار.
+
+الخصائص:
+- تمنع التكرار.
+- لا توفر الوصول باستخدام Index.
+- الترتيب يعتمد على نوع Set.
+
+مثال:
+
+Set<Integer> numbers = new HashSet<>();
+
+numbers.add(10);
+numbers.add(20);
+numbers.add(10);
+
+العناصر:
+10, 20
+
+
+أنواع Set:
+
+A) HashSet
+------------------------------
+
+- تمنع التكرار.
+- لا تضمن ترتيب العناصر.
+- تستخدم Hashing.
+
+Big O:
+add()               O(1) Average
+remove()            O(1) Average
+contains()          O(1) Average
+size()              O(1)
+
+Space: O(n)
+
+
+B) LinkedHashSet
+------------------------------
+
+- تمنع التكرار.
+- تحافظ على ترتيب الإدخال.
+- تستخدم Hashing مع روابط تحفظ الترتيب.
+
+Big O:
+add()               O(1) Average
+remove()            O(1) Average
+contains()          O(1) Average
+size()              O(1)
+
+Space: O(n)
+
+
+C) TreeSet
+------------------------------
+
+- تمنع التكرار.
+- ترتب العناصر تصاعدياً تلقائياً.
+- تستخدم شجرة متوازنة.
+
+Big O:
+add()               O(log n)
+remove()            O(log n)
+contains()          O(log n)
+first()             O(log n) تقريباً
+last()              O(log n) تقريباً
+
+Space: O(n)
+
+
+مقارنة Set:
+
+HashSet:
+لا يضمن الترتيب.
+
+LinkedHashSet:
+ترتيب الإدخال.
+
+TreeSet:
+ترتيب تصاعدي.
+
+
+==================================================
+6) QUEUE
+==================================================
+
+الفكرة:
+الطابور.
+
+FIFO:
+First In First Out
+
+أول عنصر يدخل هو أول عنصر يخرج.
+
+مثال:
+
+إضافة:
+10, 20, 30
+
+الحذف:
+10 ثم 20 ثم 30
+
+
+العمليات:
+
+offer()       إضافة عنصر
+add()         إضافة عنصر
+poll()        حذف وإرجاع أول عنصر
+remove()      حذف أول عنصر
+peek()        عرض أول عنصر دون حذف
+element()     عرض أول عنصر
+size()        عدد العناصر
+isEmpty()     هل فارغة؟
+contains()    البحث عن عنصر
+clear()       حذف جميع العناصر
+
+
+الفرق بين بعض Methods:
+
+poll():
+ترجع null إذا كانت Queue فارغة.
+
+remove():
+ترمي Exception إذا كانت فارغة.
+
+peek():
+ترجع null إذا كانت فارغة.
+
+element():
+ترمي Exception إذا كانت فارغة.
+
+
+مثال:
+
+Queue<Integer> numbers = new LinkedList<>();
+
+numbers.offer(10);
+numbers.offer(20);
+numbers.offer(30);
+
+numbers.poll();
+
+المتبقي:
+[20, 30]
+
+
+==================================================
+7) PRIORITY QUEUE
+==================================================
+
+الفكرة:
+Queue تعتمد على الأولوية بدلاً من ترتيب الإدخال.
+
+افتراضياً في Java:
+الأصغر يخرج أولاً.
+
+مثال:
+
+PriorityQueue<Integer> numbers =
+    new PriorityQueue<>();
+
+numbers.offer(30);
+numbers.offer(10);
+numbers.offer(20);
+
+poll() = 10
+poll() = 20
+poll() = 30
+
+
+أهم Methods:
+
+offer()       إضافة
+add()         إضافة
+peek()        عرض أعلى أولوية
+poll()        حذف أعلى أولوية
+remove()      حذف
+contains()    البحث
+size()        الحجم
+isEmpty()     التحقق من الفراغ
+clear()       مسح الكل
+
+
+Big O:
+
+offer()             O(log n)
+add()               O(log n)
+poll()              O(log n)
+peek()              O(1)
+remove(value)       O(n)
+contains()          O(n)
+size()              O(1)
+
+Space: O(n)
+
+
+لجعل الأكبر يخرج أولاً:
+
+PriorityQueue<Integer> numbers =
+    new PriorityQueue<>(Collections.reverseOrder());
+
+
+ملاحظة:
+طباعة PriorityQueue لا تعني أن جميع العناصر
+مرتبة عند عرضها.
+
+
+==================================================
+8) DEQUE
+==================================================
+
+الفكرة:
+Double Ended Queue
+
+تسمح بالإضافة والحذف من الطرفين.
+
+مثال:
+
+Deque<Integer> numbers = new ArrayDeque<>();
+
+addFirst(10);
+addLast(20);
+
+الشكل:
+[10, 20]
+
+
+أهم Methods:
+
+addFirst()      إضافة في البداية
+addLast()       إضافة في النهاية
+
+offerFirst()    إضافة في البداية
+offerLast()     إضافة في النهاية
+
+removeFirst()   حذف أول عنصر
+removeLast()    حذف آخر عنصر
+
+pollFirst()     حذف أول عنصر أو null
+pollLast()      حذف آخر عنصر أو null
+
+peekFirst()     عرض أول عنصر
+peekLast()      عرض آخر عنصر
+
+size()
+isEmpty()
+contains()
+clear()
+
+
+Big O مع ArrayDeque:
+
+addFirst()          O(1) Amortized
+addLast()           O(1) Amortized
+offerFirst()        O(1) Amortized
+offerLast()         O(1) Amortized
+removeFirst()       O(1)
+removeLast()        O(1)
+pollFirst()         O(1)
+pollLast()          O(1)
+peekFirst()         O(1)
+peekLast()          O(1)
+contains()          O(n)
+size()              O(1)
+
+Space: O(n)
+
+
+ملاحظة:
+ArrayDeque لا تسمح بإضافة null.
+
+
+==================================================
+9) STACK
+==================================================
+
+الفكرة:
+LIFO
+
+Last In First Out
+
+آخر عنصر يدخل هو أول عنصر يخرج.
+
+مثال:
+
+إضافة:
+10, 20, 30
+
+الحذف:
+30 ثم 20 ثم 10
+
+
+يمكن استخدام ArrayDeque كـ Stack:
+
+Deque<Integer> numbers = new ArrayDeque<>();
+
+numbers.push(10);
+numbers.push(20);
+numbers.push(30);
+
+numbers.pop();
+
+المتبقي:
+[20, 10]
+
+
+Methods:
+
+push()       إضافة في الأعلى
+pop()        حذف وإرجاع الأعلى
+peek()       عرض الأعلى دون حذف
+contains()   البحث
+size()       الحجم
+isEmpty()    التحقق من الفراغ
+clear()      مسح الكل
+
+
+Big O:
+
+push()              O(1) Amortized
+pop()               O(1)
+peek()              O(1)
+contains()          O(n)
+size()              O(1)
+isEmpty()           O(1)
+clear()             O(n)
+
+Space: O(n)
+
+
+ملاحظة:
+نستخدم ArrayDeque غالباً بدلاً من
+java.util.Stack القديمة.
+
+
+==================================================
+10) MAP
+==================================================
+
+الفكرة:
+تخزين البيانات على شكل:
+
+Key = Value
+
+مثال:
+
+Map<Integer, String> students = new HashMap<>();
+
+students.put(1001, "Omar");
+students.put(1002, "Ali");
+
+1001 = Omar
+1002 = Ali
+
+
+الخصائص:
+- كل Key فريد.
+- يمكن تكرار Values.
+- كل Key يرتبط بقيمة واحدة.
+- لا توفر الوصول باستخدام Index.
+
+
+أنواع Map:
+
+
+A) HashMap
+------------------------------
+
+- لا تضمن ترتيب الإدخال.
+- تستخدم Hashing.
+- تسمح بمفتاح null واحد.
+- تسمح بقيم null متعددة.
+
+Big O:
+put()               O(1) Average
+get()               O(1) Average
+remove()            O(1) Average
+containsKey()       O(1) Average
+containsValue()     O(n)
+size()              O(1)
+
+Space: O(n)
+
+
+B) LinkedHashMap
+------------------------------
+
+- تحافظ على ترتيب الإدخال افتراضياً.
+- تسمح بتكرار Values.
+- كل Key فريد.
+- تسمح بمفتاح null واحد.
+
+Big O:
+put()               O(1) Average
+get()               O(1) Average
+remove()            O(1) Average
+containsKey()       O(1) Average
+containsValue()     O(n)
+size()              O(1)
+
+Space: O(n)
+
+
+C) TreeMap
+------------------------------
+
+- ترتب المفاتيح تصاعدياً افتراضياً.
+- لا ترتب Values.
+- لا تسمح بمفتاح null عند استخدام
+  الترتيب الطبيعي للمفاتيح.
+
+Big O:
+put()               O(log n)
+get()               O(log n)
+remove()            O(log n)
+containsKey()       O(log n)
+containsValue()     O(n)
+firstKey()          O(log n) تقريباً
+lastKey()           O(log n) تقريباً
+
+Space: O(n)
+
+
+مقارنة Map:
+
+HashMap:
+لا تضمن ترتيب الإدخال.
+
+LinkedHashMap:
+تحافظ على ترتيب الإدخال.
+
+TreeMap:
+ترتب المفاتيح.
+
+
+==================================================
+11) ITERATOR
+==================================================
+
+الفكرة:
+المرور على عناصر Collection واحداً تلو الآخر.
+
+Iterator:
+
+Iterator<Integer> it = numbers.iterator();
+
+while (it.hasNext()) {
+    int number = it.next();
+    System.out.println(number);
+}
+
+
+Methods:
+
+hasNext()
+يتحقق من وجود عنصر تالٍ.
+يرجع boolean.
+
+next()
+يرجع العنصر التالي ويحرك المؤشر.
+
+remove()
+يحذف آخر عنصر أعاده next().
+
+
+ListIterator:
+يعمل مع List فقط.
+
+يدعم:
+hasNext()
+next()
+hasPrevious()
+previous()
+set()
+add()
+remove()
+
+
+الفرق:
+
+Iterator:
+المرور للأمام فقط.
+
+ListIterator:
+المرور للأمام والخلف،
+ويسمح بالإضافة والتعديل.
+
+
+==================================================
+12) COMPARATOR و COMPARABLE
+==================================================
+
+Comparable:
+تحديد الترتيب الطبيعي داخل Class.
+
+implements Comparable<Student>
+
+compareTo()
+
+
+Comparator:
+تحديد ترتيب من خارج Class.
+
+Comparator.comparing()
+Comparator.comparingInt()
+Comparator.comparingDouble()
+Comparator.naturalOrder()
+Comparator.reverseOrder()
+reversed()
+thenComparing()
+nullsFirst()
+nullsLast()
+
+
+الفرق:
+
+Comparable:
+ترتيب طبيعي واحد داخل الكلاس.
+
+Comparator:
+يمكن إنشاء ترتيبات متعددة خارج الكلاس.
+
+
+يمكن استخدامهما مع:
+- ArrayList.sort()
+- PriorityQueue
+- TreeSet
+- TreeMap
+
+
+==================================================
+13) COLLECTIONS CLASS
+==================================================
+
+Collections:
+Utility Class وليست Interface.
+
+توفر عمليات جاهزة على Collections.
+
+أهم Methods:
+
+Collections.sort()
+ترتيب العناصر.
+
+Collections.reverse()
+عكس الترتيب الحالي.
+
+Collections.shuffle()
+خلط العناصر عشوائياً.
+
+Collections.binarySearch()
+البحث الثنائي في قائمة مرتبة.
+
+Collections.min()
+أصغر عنصر.
+
+Collections.max()
+أكبر عنصر.
+
+Collections.frequency()
+حساب تكرار عنصر.
+
+Collections.swap()
+تبديل عنصرين.
+
+Collections.rotate()
+تدوير العناصر.
+
+Collections.fill()
+ملء القائمة بقيمة واحدة.
+
+Collections.copy()
+نسخ عناصر إلى قائمة موجودة.
+
+Collections.disjoint()
+التحقق من عدم وجود عناصر مشتركة.
+
+Collections.replaceAll()
+استبدال قيمة بقيمة أخرى.
+
+Collections.unmodifiableList()
+إنشاء View غير قابل للتعديل.
+
+
+==================================================
+14) ARRAYS CLASS
+==================================================
+
+Arrays:
+Utility Class للتعامل مع Arrays.
+
+أهم Methods:
+
+Arrays.sort()
+ترتيب المصفوفة.
+
+Arrays.binarySearch()
+البحث الثنائي في مصفوفة مرتبة.
+
+Arrays.toString()
+تحويل محتوى المصفوفة إلى String.
+
+Arrays.equals()
+مقارنة محتوى مصفوفتين عاديتين.
+
+Arrays.fill()
+ملء المصفوفة بقيمة.
+
+Arrays.copyOf()
+نسخ المصفوفة بحجم جديد.
+
+Arrays.copyOfRange()
+نسخ جزء من المصفوفة.
+
+Arrays.asList()
+تحويل العناصر إلى List ثابتة الحجم.
+
+Arrays.deepToString()
+طباعة المصفوفات متعددة الأبعاد.
+
+Arrays.deepEquals()
+مقارنة محتوى المصفوفات متعددة الأبعاد.
+
+Arrays.stream()
+إنشاء Stream من المصفوفة.
+
+
+==================================================
+15) متى أختار كل بنية؟
+==================================================
+
+ArrayList:
+عندما أحتاج الوصول السريع باستخدام Index.
+
+LinkedList:
+عندما أحتاج List مع عمليات من الطرفين.
+
+HashSet:
+عندما أريد منع التكرار دون ترتيب محدد.
+
+LinkedHashSet:
+عندما أريد منع التكرار مع حفظ ترتيب الإدخال.
+
+TreeSet:
+عندما أريد عناصر فريدة ومرتبة.
+
+Queue:
+عندما أحتاج FIFO.
+
+PriorityQueue:
+عندما أحتاج إخراج العناصر حسب الأولوية.
+
+ArrayDeque:
+عندما أحتاج Stack أو Queue أو Deque.
+
+HashMap:
+عندما أحتاج Key-Value دون ترتيب مضمون.
+
+LinkedHashMap:
+عندما أحتاج Key-Value مع حفظ ترتيب الإدخال.
+
+TreeMap:
+عندما أحتاج Key-Value مع ترتيب المفاتيح.
+
+
+==================================================
+16) أهم قواعد Big O
+==================================================
+
+O(1)
+وقت ثابت.
+لا يعتمد على عدد العناصر.
+
+O(log n)
+يزداد ببطء مع زيادة العناصر.
+
+O(n)
+يزداد بشكل خطي مع عدد العناصر.
+
+O(n log n)
+شائع في خوارزميات الترتيب الفعالة.
+
+O(n²)
+يزداد بسرعة أكبر، مثل بعض خوارزميات
+الترتيب البسيطة.
+
+
+ملاحظات مهمة:
+
+- Big O المذكور للـ HashMap وHashSet
+  هو متوسط الأداء، وليس ضماناً لكل حالة.
+- الإضافة في ArrayList وArrayDeque
+  تكون O(1) Amortized في النهاية.
+- عمليات البحث عن قيمة داخل Map
+  غالباً O(n).
+- إنشاء Views مثل keySet وvalues وentrySet
+  لا يعني نسخ جميع العناصر.
+
+
+==================================================
+             END OF SUMMARY
+==================================================

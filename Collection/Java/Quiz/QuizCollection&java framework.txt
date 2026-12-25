@@ -1,0 +1,724 @@
+
+====================================================
+       JAVA COLLECTIONS FRAMEWORK
+          INTERVIEW QUESTION BANK
+                 80 QUESTIONS
+====================================================
+
+تعليمات:
+- اختر إجابة واحدة لكل سؤال.
+- لا تبحث عن الإجابة.
+- أرسل إجاباتك بهذا الشكل: 1-A
+- سأصحح إجابتك وأشرح السبب.
+- لن ننتقل بسرعة؛ نفهم كل سؤال جيداً.
+
+====================================================
+SECTION 1: FUNDAMENTALS
+المفاهيم الأساسية
+====================================================
+
+1) ما هو Collections Framework؟
+
+A) إطار عمل لإدارة مجموعات البيانات
+B) لغة برمجة مستقلة
+C) قاعدة بيانات
+D) أداة لإنشاء واجهات المستخدم
+
+
+2) ما الفرق بين Collection وCollections؟
+
+A) كلاهما Interface
+B) Collection Interface وCollections Class
+C) Collection Class وCollections Interface
+D) لا يوجد فرق
+
+
+3) هل Map ترث من Collection؟
+
+A) نعم
+B) لا
+C) ترث من List
+D) ترث من Set
+
+
+4) ما العلاقة بين Iterable وCollection؟
+
+A) Collection ترث من Iterable
+B) Iterable ترث من Collection
+C) لا توجد علاقة
+D) كلاهما Class
+
+
+5) ما الفرق بين Interface وClass؟
+
+A) كلاهما يقدمان التطبيق نفسه
+B) Interface تحدد العقد وClass تقدم التطبيق
+C) Class لا يمكن إنشاء كائن منها
+D) Interface تخزن البيانات دائماً
+
+
+6) ماذا يعني هذا الكود؟
+
+List<Integer> numbers = new ArrayList<>();
+
+A) List هي Class
+B) ArrayList هي Interface
+C) List Interface وArrayList Class
+D) كلاهما Interface
+
+
+7) أي Interface تسمح بتكرار العناصر؟
+
+A) Set
+B) List
+C) Map
+D) جميعها تمنع التكرار
+
+
+8) أي بنية تخزن البيانات على شكل Key-Value؟
+
+A) List
+B) Set
+C) Map
+D) Queue
+
+
+====================================================
+SECTION 2: LIST
+ArrayList و LinkedList
+====================================================
+
+9) أي Collection توفر وصولاً سريعاً باستخدام Index؟
+
+A) ArrayList
+B) LinkedList
+C) HashSet
+D) TreeSet
+
+
+10) ما Time Complexity لـ ArrayList.get(index)؟
+
+A) O(1)
+B) O(n)
+C) O(log n)
+D) O(n²)
+
+
+11) ما Time Complexity للبحث عن قيمة باستخدام
+ArrayList.contains()؟
+
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(n log n)
+
+
+12) ما Time Complexity لإضافة عنصر في نهاية ArrayList
+في المتوسط؟
+
+A) O(n)
+B) O(1) Amortized
+C) O(log n)
+D) O(n²)
+
+
+13) ما Time Complexity لإضافة عنصر في بداية ArrayList؟
+
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(n²)
+
+
+14) لماذا يكون الوصول إلى LinkedList باستخدام Index
+أبطأ عادة من ArrayList؟
+
+A) لأنها لا تخزن عناصر
+B) لأنها تحتاج إلى المرور عبر Nodes
+C) لأنها ترتب العناصر
+D) لأنها تمنع التكرار
+
+
+15) ما Time Complexity لـ LinkedList.addFirst()؟
+
+A) O(1)
+B) O(n)
+C) O(log n)
+D) O(n²)
+
+
+16) ما Time Complexity لـ LinkedList.get(index)؟
+
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(n²)
+
+
+17) أي Collection تسمح بالتكرار وتحافظ على ترتيب الإدخال؟
+
+A) HashSet
+B) TreeSet
+C) ArrayList
+D) HashMap
+
+
+18) ما الفرق الأساسي بين ArrayList وLinkedList؟
+
+A) ArrayList تمنع التكرار
+B) LinkedList ترتب العناصر
+C) ArrayList مبنية على Dynamic Array
+   وLinkedList مبنية على Nodes
+D) لا يوجد فرق
+
+
+19) لديك قائمة فيها 100,000 عنصر وتحتاج إلى
+الوصول المتكرر باستخدام Index.
+ما الاختيار الأنسب غالباً؟
+
+A) LinkedList
+B) ArrayList
+C) HashSet
+D) TreeSet
+
+
+20) هل remove(index) في ArrayList يساوي O(1)؟
+
+A) نعم دائماً
+B) لا، غالباً O(n) بسبب تحريك العناصر
+C) O(log n)
+D) O(n²) دائماً
+
+
+====================================================
+SECTION 3: SET
+HashSet و LinkedHashSet و TreeSet
+====================================================
+
+21) ما الوظيفة الأساسية لـ Set؟
+
+A) السماح بالتكرار
+B) منع تكرار العناصر
+C) ترتيب العناصر حسب Index
+D) تخزين Key-Value
+
+
+22) هل HashSet تضمن ترتيب الإدخال؟
+
+A) نعم
+B) لا
+C) ترتب تصاعدياً دائماً
+D) ترتب تنازلياً دائماً
+
+
+23) أي Set تحافظ على ترتيب الإدخال؟
+
+A) HashSet
+B) TreeSet
+C) LinkedHashSet
+D) PriorityQueue
+
+
+24) أي Set ترتب العناصر تصاعدياً تلقائياً؟
+
+A) HashSet
+B) LinkedHashSet
+C) TreeSet
+D) ArrayList
+
+
+25) ما متوسط Time Complexity لـ HashSet.contains()؟
+
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(n²)
+
+
+26) ما Time Complexity لـ TreeSet.add()؟
+
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(n²)
+
+
+27) ماذا يحدث عند إضافة عنصر مكرر إلى HashSet؟
+
+A) يضاف مرة ثانية
+B) يستبدل المجموعة كلها
+C) لا تتم إضافة نسخة مكررة
+D) يحدث Exception دائماً
+
+
+28) ما ناتج الكود؟
+
+Set<Integer> nums = new HashSet<>();
+
+nums.add(10);
+nums.add(20);
+nums.add(10);
+nums.add(30);
+
+System.out.println(nums.size());
+
+A) 2
+B) 3
+C) 4
+D) Exception
+
+
+29) ما الفرق بين HashSet وLinkedHashSet؟
+
+A) الأولى تسمح بالتكرار
+B) الثانية ترتب تصاعدياً
+C) LinkedHashSet تحفظ ترتيب الإدخال
+D) لا يوجد فرق
+
+
+30) متى تختار TreeSet؟
+
+A) عندما تحتاج الوصول باستخدام Index
+B) عندما تحتاج عناصر فريدة ومرتبة
+C) عندما تحتاج Key-Value
+D) عندما تحتاج FIFO
+
+
+====================================================
+SECTION 4: QUEUE و PRIORITYQUEUE
+====================================================
+
+31) ماذا يعني FIFO؟
+
+A) آخر عنصر يدخل أولاً يخرج
+B) أول عنصر يدخل أولاً يخرج
+C) العناصر تخرج عشوائياً
+D) الأصغر يخرج دائماً
+
+
+32) أي بنية تستخدم FIFO؟
+
+A) Stack
+B) Queue
+C) TreeSet
+D) HashMap
+
+
+33) ما الفرق بين Queue وPriorityQueue؟
+
+A) لا يوجد فرق
+B) Queue تعتمد FIFO، وPriorityQueue تعتمد الأولوية
+C) PriorityQueue تمنع التكرار
+D) Queue ترتب الأرقام تصاعدياً دائماً
+
+
+34) ما العنصر الذي يخرج أولاً من PriorityQueue
+الافتراضية؟
+
+PriorityQueue<Integer> nums = new PriorityQueue<>();
+
+nums.offer(30);
+nums.offer(10);
+nums.offer(20);
+
+A) 30
+B) 20
+C) 10
+D) عشوائي
+
+
+35) ما Time Complexity لـ PriorityQueue.peek()؟
+
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(n²)
+
+
+36) ما Time Complexity لـ PriorityQueue.poll()؟
+
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(n²)
+
+
+37) ما Time Complexity لـ PriorityQueue.contains()؟
+
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(n²)
+
+
+38) ماذا ترجع Queue.poll() إذا كانت فارغة؟
+
+A) 0
+B) false
+C) null
+D) Exception دائماً
+
+
+39) ماذا يحدث عند استخدام Queue.remove()
+على Queue فارغة؟
+
+A) ترجع null
+B) ترمي Exception
+C) ترجع false
+D) ترجع 0
+
+
+40) كيف تجعل PriorityQueue تخرج الأكبر أولاً؟
+
+A) Collections.sort()
+B) Collections.reverse()
+C) Collections.reverseOrder()
+D) Arrays.asList()
+
+
+====================================================
+SECTION 5: DEQUE و STACK
+====================================================
+
+41) ماذا تعني Deque؟
+
+A) Double Ended Queue
+B) Dynamic Queue
+C) Data Queue
+D) Double Element Queue
+
+
+42) ما الميزة الأساسية لـ Deque؟
+
+A) الوصول باستخدام Index فقط
+B) الإضافة والحذف من الطرفين
+C) منع التكرار
+D) ترتيب العناصر تلقائياً
+
+
+43) ما العلاقة بين Deque وQueue؟
+
+A) Queue ترث من Deque
+B) Deque ترث من Queue
+C) لا توجد علاقة
+D) كلاهما Class
+
+
+44) هل ArrayDeque Interface أم Class؟
+
+A) Interface
+B) Class
+C) Abstract Class
+D) Enum
+
+
+45) هل ArrayDeque تسمح بإضافة null؟
+
+A) نعم
+B) لا
+
+
+46) ماذا يعني LIFO؟
+
+A) First In First Out
+B) Last In First Out
+C) Lowest In First Out
+D) Last Index First Out
+
+
+47) أي بنية تستخدم LIFO؟
+
+A) Queue
+B) Stack
+C) HashMap
+D) TreeSet
+
+
+48) ما Method التي تضيف عنصراً إلى أعلى Stack
+المبني على Deque؟
+
+A) offerLast()
+B) push()
+C) addFirst() فقط
+D) poll()
+
+
+49) ماذا تفعل pop()؟
+
+A) تعرض العنصر دون حذفه
+B) تحذف وتعيد العنصر الأعلى
+C) تضيف عنصراً
+D) تحذف جميع العناصر
+
+
+50) لماذا نستخدم ArrayDeque غالباً بدلاً من
+java.util.Stack القديمة؟
+
+A) لأنها تمنع التكرار
+B) لأنها تطبيق حديث وفعال لـ Deque
+C) لأنها ترتب العناصر
+D) لأنها تخزن Key-Value
+
+
+====================================================
+SECTION 6: MAP
+HashMap و LinkedHashMap و TreeMap
+====================================================
+
+51) هل يمكن أن تحتوي HashMap على مفاتيح مكررة؟
+
+A) نعم
+B) لا
+
+
+52) ماذا يحدث عند وضع قيمة جديدة لنفس المفتاح
+في HashMap باستخدام put()؟
+
+A) يضيف نسخة ثانية من المفتاح
+B) يستبدل القيمة القديمة
+C) يحذف الخريطة
+D) يحدث Exception دائماً
+
+
+53) هل يمكن تكرار Values في HashMap؟
+
+A) نعم
+B) لا
+
+
+54) هل HashMap تضمن ترتيب الإدخال؟
+
+A) نعم
+B) لا
+
+
+55) أي Map تحافظ على ترتيب الإدخال؟
+
+A) HashMap
+B) LinkedHashMap
+C) TreeMap
+D) Hashtable فقط
+
+
+56) أي Map ترتب المفاتيح تصاعدياً افتراضياً؟
+
+A) HashMap
+B) LinkedHashMap
+C) TreeMap
+D) جميعها
+
+
+57) ما متوسط Time Complexity لـ HashMap.get()؟
+
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(n²)
+
+
+58) ما Time Complexity لـ TreeMap.get()؟
+
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(n²)
+
+
+59) ما Time Complexity لـ HashMap.containsValue()؟
+
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(n²)
+
+
+60) ماذا ترجع getOrDefault(key, defaultValue)
+إذا لم يكن المفتاح موجوداً؟
+
+A) null دائماً
+B) defaultValue
+C) Exception
+D) false
+
+
+61) ماذا تفعل putIfAbsent()؟
+
+A) تستبدل القيمة دائماً
+B) تضيف القيمة فقط إذا لم يكن المفتاح موجوداً
+C) تحذف المفتاح
+D) ترتب المفاتيح
+
+
+62) ما وظيفة entrySet()؟
+
+A) إرجاع جميع المفاتيح فقط
+B) إرجاع جميع القيم فقط
+C) إرجاع مجموعة من Key-Value Entries
+D) حذف جميع العناصر
+
+
+63) ما وظيفة keySet()؟
+
+A) إرجاع المفاتيح
+B) إرجاع القيم
+C) إرجاع Index
+D) ترتيب القيم
+
+
+64) هل تسمح HashMap بمفتاح null واحد؟
+
+A) نعم
+B) لا
+
+
+====================================================
+SECTION 7: ITERATOR و COMPARATOR
+====================================================
+
+65) ما وظيفة hasNext()؟
+
+A) حذف العنصر التالي
+B) التحقق من وجود عنصر تالٍ
+C) إعادة المؤشر للبداية
+D) تعديل العنصر
+
+
+66) ما وظيفة next()؟
+
+A) إرجاع العنصر التالي وتحريك المؤشر
+B) حذف جميع العناصر
+C) إعادة المؤشر للبداية
+D) ترتيب القائمة
+
+
+67) ماذا يفعل Iterator.remove()؟
+
+A) يحذف آخر عنصر أعادته next()
+B) يحذف أول عنصر دائماً
+C) يحذف القائمة كلها
+D) يحذف العنصر التالي دون استدعاء next()
+
+
+68) ما الفرق بين Iterator وListIterator؟
+
+A) لا يوجد فرق
+B) ListIterator يدعم المرور للأمام والخلف
+C) Iterator يدعم المرور للخلف فقط
+D) ListIterator يعمل مع Map فقط
+
+
+69) أين نكتب Comparable عادة؟
+
+A) داخل Class التي نريد ترتيب كائناتها
+B) داخل main فقط
+C) داخل HashMap
+D) داخل ArrayList
+
+
+70) ما وظيفة Comparator؟
+
+A) حذف العناصر المكررة
+B) تحديد طريقة مقارنة وترتيب العناصر
+C) إنشاء Threads
+D) تحويل Array إلى List
+
+
+71) ما وظيفة thenComparing()؟
+
+A) حذف المقارنة الأولى
+B) إضافة معيار مقارنة آخر عند التعادل
+C) عكس المصفوفة
+D) البحث عن عنصر
+
+
+72) ما الفرق بين Comparable وComparator؟
+
+A) لا يوجد فرق
+B) Comparable تحدد الترتيب الطبيعي داخل Class،
+   وComparator توفر ترتيباً خارجياً
+C) Comparator لا ترتب
+D) Comparable تعمل مع الأرقام فقط
+
+
+====================================================
+SECTION 8: BIG O و INTERVIEW SCENARIOS
+====================================================
+
+73) ما معنى O(1)؟
+
+A) وقت ثابت
+B) وقت خطي
+C) وقت تربيعي
+D) وقت لوغاريتمي
+
+
+74) ما معنى O(n)؟
+
+A) وقت ثابت
+B) وقت يزداد خطياً مع عدد العناصر
+C) وقت لا يتغير
+D) وقت تربيعي دائماً
+
+
+75) لديك عناصر فريدة وتحتاج البحث عنها بسرعة
+دون الاهتمام بالترتيب.
+ما الاختيار الأنسب غالباً؟
+
+A) ArrayList
+B) HashSet
+C) TreeSet
+D) LinkedList
+
+
+76) لديك بيانات Key-Value وتحتاج البحث السريع
+بواسطة Key.
+ما الاختيار الأنسب غالباً؟
+
+A) HashMap
+B) ArrayList
+C) PriorityQueue
+D) Stack
+
+
+77) تحتاج تخزين عناصر فريدة مع الحفاظ على
+ترتيب إدخالها.
+ما الاختيار الأنسب؟
+
+A) HashSet
+B) TreeSet
+C) LinkedHashSet
+D) PriorityQueue
+
+
+78) تحتاج تخزين مفاتيح مرتبة تلقائياً مع قيمها.
+ما الاختيار الأنسب؟
+
+A) HashMap
+B) LinkedHashMap
+C) TreeMap
+D) HashSet
+
+
+79) لديك مهام وتريد تنفيذ المهمة ذات الأولوية
+الأعلى أولاً، وليس حسب وقت الإضافة.
+ما الاختيار الأنسب؟
+
+A) Queue
+B) PriorityQueue
+C) ArrayList
+D) LinkedHashSet
+
+
+80) تريد بنية تستخدمها كـ Stack وQueue
+وتدعم الإضافة والحذف من الطرفين.
+ما الاختيار المناسب؟
+
+A) HashMap
+B) TreeSet
+C) ArrayDeque
+D) TreeMap
+
+
+====================================================
+                 END
+====================================================
